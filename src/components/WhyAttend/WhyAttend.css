@@ -1,0 +1,149 @@
+.wa-section { padding: 6rem 0; position: relative; }
+.wa-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .wa-row { grid-template-columns: 1fr 1fr; gap: 5rem; }
+}
+
+.wa-eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.22em; color: var(--accent-cyan);
+  text-transform: uppercase; display: block; margin-bottom: 1rem;
+}
+.wa-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-family: 'Unbounded', sans-serif;
+  letter-spacing: -0.03em; line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.wa-sub { color: rgba(255,255,255,0.7); max-width: 480px; margin-bottom: 2rem; line-height: 1.6; }
+
+.wa-list {
+  list-style: none; padding: 0; margin: 0 0 2rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.wa-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 0.85rem;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+.wa-list li:hover {
+  background: rgba(177, 78, 255, 0.08);
+  border-color: rgba(177, 78, 255, 0.3);
+  transform: translateX(4px);
+}
+.wa-icon { color: var(--accent-cyan); flex-shrink: 0; margin-top: 2px; }
+
+.wa-cta {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7000FF, #B14EFF);
+  color: white; font-weight: 600; font-size: 0.9rem;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Right mockup */
+.wa-right { position: relative; perspective: 1500px; min-height: 460px; display: flex; align-items: center; justify-content: center; }
+
+.wa-mockup {
+  position: relative;
+  width: 100%; max-width: 480px;
+  background: linear-gradient(160deg, rgba(11,8,38,0.95), rgba(30,15,107,0.9));
+  border-radius: 1.5rem;
+  border: 1px solid rgba(177,78,255,0.3);
+  padding: 0;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: rotateX(5deg) rotateY(-6deg);
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.5),
+    0 0 60px rgba(112,0,255,0.4),
+    inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+.wa-mockup-bar {
+  display: flex; align-items: center; gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  background: rgba(0,0,0,0.3);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.wa-mockup-bar span {
+  width: 10px; height: 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+}
+.wa-mockup-bar span:nth-child(1) { background: #FF5F56; }
+.wa-mockup-bar span:nth-child(2) { background: #FFBD2E; }
+.wa-mockup-bar span:nth-child(3) { background: #27C93F; }
+.wa-mockup-url {
+  margin-left: auto;
+  font-size: 0.7rem; color: rgba(255,255,255,0.5);
+  font-family: 'Space Grotesk', monospace;
+}
+
+.wa-mockup-screen { padding: 1.5rem; }
+.wa-mockup-hero {
+  background: linear-gradient(135deg, rgba(112,0,255,0.3), rgba(0,240,255,0.15));
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 1rem;
+}
+.wa-mockup-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.05rem; }
+.wa-mockup-time { font-size: 0.8rem; color: var(--accent-cyan); margin-top: 0.4rem; letter-spacing: 0.12em; }
+
+.wa-mockup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.wa-mockup-tile {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.8rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.8);
+}
+.wa-mockup-dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+.wa-mockup-progress {
+  height: 6px; border-radius: 3px;
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+.wa-mockup-bar-fill {
+  height: 100%; width: 62%;
+  background: linear-gradient(90deg, #7000FF, #00F0FF);
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(0,240,255,0.6);
+}
+
+.wa-mockup-glow {
+  position: absolute; bottom: -40px; left: 5%; right: 5%; height: 80px;
+  background: radial-gradient(ellipse, rgba(177,78,255,0.5), transparent 70%);
+  filter: blur(30px);
+}
+
+.wa-accent {
+  position: absolute;
+  bottom: -10%; right: -8%;
+  width: 200px; opacity: 0.85;
+  border-radius: 1rem;
+  filter: drop-shadow(0 20px 30px rgba(112,0,255,0.4));
+  display: none;
+}
+@media (min-width: 1280px) { .wa-accent { display: block; } }

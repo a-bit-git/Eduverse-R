@@ -1,0 +1,25 @@
+/* src/App.css */
+:root {
+  --brand-secondary: #B14EFF;
+  --accent-cyan: #00F0FF;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: #050314;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.neon-text {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}

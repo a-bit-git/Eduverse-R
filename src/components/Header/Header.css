@@ -1,5 +1,149 @@
-.main-header {
-  padding: 20px;
-  background-color: #f8f9fa;
-  border-bottom: 1px solid #eceeef;
+.eh-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eh-inner {
+  pointer-events: auto;
+  width: min(1280px, calc(100% - 2rem));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eh-inner--dock {
+  width: min(980px, calc(100% - 2rem));
+  background: rgba(11, 8, 38, 0.7);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(177, 78, 255, 0.08);
+  padding: 0.4rem 0.75rem;
+}
+
+.eh-logo {
+  display: flex; align-items: center;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  color: white;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.eh-logo-text { display: inline-flex; align-items: center; gap: 0.6rem; }
+.eh-logo-text em { font-style: normal; color: var(--brand-secondary); }
+.eh-logo-orb { color: var(--accent-cyan); filter: drop-shadow(0 0 8px var(--accent-cyan)); }
+.eh-logo-globe { color: var(--accent-cyan); filter: drop-shadow(0 0 10px var(--accent-cyan)); }
+
+.eh-nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+  justify-content: center;
+}
+@media (min-width: 1024px) { .eh-nav { display: flex; } }
+
+.eh-nav-item {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.78);
+  border-radius: 999px;
+  transition: all 0.25s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.eh-nav-item:hover {
+  color: white;
+  background: rgba(177, 78, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(177, 78, 255, 0.25);
+}
+
+.eh-dd { position: relative; }
+.eh-dd-chev { transition: transform 0.25s ease; }
+.eh-dd-chev--open { transform: rotate(180deg); }
+.eh-dd-menu {
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%);
+  min-width: 260px;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  display: flex; flex-direction: column;
+  z-index: 110;
+}
+.eh-dd-item {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.85);
+  border-radius: 0.65rem;
+  transition: all 0.2s ease;
+}
+.eh-dd-item:hover { background: rgba(177, 78, 255, 0.15); color: white; }
+
+.eh-cta {
+  display: none;
+  align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7000FF, #B14EFF);
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,0.12);
+  transition: transform 0.2s ease;
+}
+@media (min-width: 640px) { .eh-cta { display: inline-flex; } }
+.eh-cta:hover { transform: translateY(-1px) scale(1.02); }
+.eh-cta--lg { padding: 0.85rem 1.4rem; font-size: 0.95rem; justify-content: center; }
+
+.eh-mobile-btn {
+  display: inline-flex;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+@media (min-width: 1024px) { .eh-mobile-btn { display: none; } }
+
+.eh-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(360px, 86vw);
+  background: rgba(11, 8, 38, 0.92);
+  backdrop-filter: blur(24px);
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding: 2rem 1.5rem;
+  z-index: 120;
+  overflow-y: auto;
+}
+.eh-drawer-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  color: white; padding: 0.4rem; border-radius: 0.6rem; cursor: pointer;
+}
+.eh-drawer-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 3rem; }
+.eh-drawer-list a {
+  padding: 0.8rem 0.5rem; color: white; font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.eh-drawer-group {
+  margin-top: 1rem;
+  font-size: 0.7rem; letter-spacing: 0.18em;
+  color: var(--brand-secondary); text-transform: uppercase;
 }

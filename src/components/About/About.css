@@ -1,0 +1,89 @@
+.ab-section { padding: 6rem 0; position: relative; overflow: hidden; }
+.ab-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .ab-row { grid-template-columns: 1.1fr 0.9fr; align-items: start; gap: 4rem; }
+}
+
+.ab-eyebrow {
+  font-size: 0.72rem; letter-spacing: 0.22em; color: var(--brand-secondary);
+  text-transform: uppercase;
+  display: block; margin-bottom: 1rem;
+}
+.ab-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05; letter-spacing: -0.03em;
+  font-family: 'Unbounded', sans-serif;
+  margin-bottom: 1.5rem;
+}
+.ab-body { color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 1rem; max-width: 580px; }
+
+.ab-hero-img {
+  position: relative; margin-top: 2rem; border-radius: 1.5rem;
+  overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+}
+.ab-hero-img img { width: 100%; display: block; }
+.ab-hero-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(112,0,255,0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.ab-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.ab-card {
+  --rx: 0deg; --ry: 0deg;
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(177,78,255,0.5), rgba(0,240,255,0.2) 40%, transparent 70%);
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.18s ease;
+  cursor: default;
+}
+
+.ab-card-inner {
+  position: relative;
+  background: linear-gradient(160deg, rgba(11,8,38,0.95), rgba(18,10,56,0.95));
+  border-radius: 1.2rem;
+  padding: 1.75rem 1.5rem;
+  min-height: 200px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+
+.ab-card-num {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  background: linear-gradient(135deg, #fff, #B14EFF);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.ab-card-label {
+  margin-top: 0.5rem;
+  font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+}
+.ab-card-line {
+  margin-top: 1rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--brand-secondary), transparent);
+}
+.ab-card-orb {
+  position: absolute; top: -40px; right: -40px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(177,78,255,0.45), transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}

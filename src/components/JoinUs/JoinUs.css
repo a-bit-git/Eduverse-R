@@ -1,0 +1,63 @@
+.ju-section { padding: 4rem 0; }
+.ju-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 5rem 2rem;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(177,78,255,0.4), transparent 70%),
+    linear-gradient(160deg, #120A38, #050314);
+  border: 1px solid rgba(177,78,255,0.3);
+  text-align: center;
+}
+@media (min-width: 768px) { .ju-card { padding: 6rem 3rem; } }
+
+.ju-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(20px);
+}
+.ju-shape--a {
+  top: -100px; left: -100px;
+  width: 320px; height: 320px;
+  background: conic-gradient(from 0deg, transparent, #7000FF, transparent 50%);
+  opacity: 0.5;
+}
+.ju-shape--b {
+  bottom: -120px; right: -120px;
+  width: 340px; height: 340px;
+  background: conic-gradient(from 90deg, transparent, #00F0FF, transparent 50%);
+  opacity: 0.35;
+}
+
+.ju-content { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+.ju-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0,240,255,0.08);
+  border: 1px solid rgba(0,240,255,0.35);
+  color: var(--accent-cyan);
+  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+}
+.ju-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-family: 'Unbounded', sans-serif;
+  margin: 1.5rem 0;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.ju-sub { color: rgba(255,255,255,0.75); max-width: 540px; margin: 0 auto 2rem; line-height: 1.6; }
+
+.ju-ctas { display: inline-flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+.ju-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600; font-size: 0.95rem;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.ju-btn--primary { background: linear-gradient(135deg, #7000FF, #B14EFF); color: white; }
+.ju-btn--ghost { background: rgba(255,255,255,0.06); color: white; }
+.ju-btn--ghost:hover { background: rgba(177,78,255,0.12); border-color: rgba(177,78,255,0.5); }
